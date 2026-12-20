@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Things I Should Have Understood</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f8f1e7;
+  --ink: #46352f;
+  --muted: #8b7669;
+  --wine: #783e45;
+  --border: #e5d7c7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 16px 60px;
+  background: #eee4d8;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.page {
+  max-width: 850px;
+  margin: auto;
+  padding: 65px 8%;
+  background: var(--paper);
+  box-shadow: 0 10px 50px #4a302015;
+  position: relative;
+  overflow: hidden;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+.top-note {
+  text-align: center;
+  color: var(--muted);
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 6vw, 54px);
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+  margin: 0 auto 12px;
+  max-width: 600px;
+}
+
+.subtitle {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+hr {
+  width: 55px;
+  border: 0;
+  border-top: 1px solid #b99a86;
+  margin: 30px auto;
+}
+
+/* PHOTO COLLAGE */
+
+.photo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 560px;
+  margin: 55px auto 70px;
+}
+
+.photo-back {
+  position: absolute;
+  width: 53%;
+  height: 290px;
+  top: -80px;
+  left: 0;
+  padding: 9px 9px 30px;
+  background: #fffdf7;
+  box-shadow: 0 7px 22px #392b2430;
+  transform: rotate(-9deg);
+  z-index: 1;
+}
+
+.photo-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-main {
+  position: absolute;
+  width: 70%;
+  height: 400px;
+  top: 75px;
+  left: 16%;
+  padding: 11px 11px 38px;
+  background: #fffdf7;
+  box-shadow: 0 9px 28px #392b2435;
+  transform: rotate(-1deg);
+  z-index: 2;
+}
+
+.photo-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-front {
+  position: absolute;
+  width: 55%;
+  height: 360px;
+  right: -18%;
+  bottom: -9px;
+  padding: 9px 9px 28px;
+  background: #fffdf7;
+  box-shadow: 0 8px 22px #392b2440;
+  transform: rotate(8deg);
+  z-index: 3;
+}
+
+.photo-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: -42px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: var(--muted);
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+}
+
+/* TEXT CONTENT */
+
+.section {
+  max-width: 620px;
+  margin: 45px auto;
+  position: relative;
+  z-index: 1;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+  color: var(--wine);
+  margin-bottom: 15px;
+}
+
+.section p {
+  font-size: 15px;
+  line-height: 2;
+  color: #59483f;
+  margin: 12px 0;
+}
+
+.letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.signature {
+  font-family: 'Caveat', cursive;
+  font-size: 29px;
+  color: var(--wine);
+  margin-top: 25px;
+}
+
+.footer {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  color: var(--muted);
+  font-size: 23px;
+  margin-top: 55px;
+}
+
+/* PRINT BUTTON */
+
+.toolbar {
+  max-width: 700px;
+  margin: 25px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar button {
+  border: 1px solid #b99a86;
+  background: #f8f1e7;
+  color: #63473f;
+  padding: 11px 17px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.toolbar button:hover {
+  background: #783e45;
+  color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+
+  body {
+    padding: 12px 8px 35px;
+  }
+
+  .page {
+    padding: 45px 7%;
+  }
+
+  .photo-wrap {
+    height: 440px;
+    margin: 40px auto 60px;
+  }
+
+  .photo-back {
+    width: 54%;
+    height: 195px;
+    top: -25px;
+    left: -2%;
+    transform: rotate(-9deg);
+    z-index: 1;
+  }
+
+  .photo-main {
+    width: 72%;
+    height: 285px;
+    top: 65px;
+    left: 13%;
+    transform: rotate(-1deg);
+    z-index: 2;
+  }
+
+  .photo-front {
+    width: 55%;
+    height: 215px;
+    right: -2%;
+    bottom: -5px;
+    transform: rotate(8deg);
+    z-index: 3;
+  }
+
+  .photo-back img,
+  .photo-main img,
+  .photo-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .section p {
+    font-size: 14px;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  .page {
+    max-width: none;
+    padding: 35px 7%;
+    box-shadow: none;
+  }
+
+  .toolbar {
+    display: none !important;
+  }
+
+  .page::before {
+    position: fixed;
+  }
+
+  .photo-wrap {
+    break-inside: avoid;
+  }
+
+  .section {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRINT BUTTON ONLY -->
+
+<nav class="toolbar">
+  <button onclick="window.print()">Print / Save PDF</button>
+</nav>
+
+<main class="page">
+
+  <div class="top-note" contenteditable="true">
+    A little something for you
+  </div>
+
+  <h1 contenteditable="true">
+    Things i should have understood
+  </h1>
+
+  <div class="subtitle" contenteditable="true">
+    A letter for Aanya
+  </div>
+
+  <hr>
+
+  <!-- THREE-LAYER PHOTO COLLAGE -->
+
+  <div class="photo-wrap">
+
+    <div class="photo-back">
+      <img id="backPhoto" src="photos/back.jpg" alt="Back memory">
+    </div>
+
+    <div class="photo-main">
+      <img id="mainPhoto" src="photos/main.jpg" alt="Main memory">
+    </div>
+
+    <div class="photo-front">
+      <img id="frontPhoto" src="photos/front.jpg" alt="Front memory">
+    </div>
+
+    <div class="photo-caption" contenteditable="true">
+      A few of my favourite memories with you.
+    </div>
+
+  </div>
+
+  <hr>
+
+  <!-- EDITABLE LETTER -->
+
+  <section class="section">
+
+    <h2 contenteditable="true">my dearest aanya,</h2>
+
+    <div class="letter" contenteditable="true">
+
+      <p>
+        i know that i did wrong, and i shouldve paid close attention to you i am sorry for
+being acting like a jackass and making you feel unheard, i am genuinely sorry for
+my actions, please find it in your heart and forgive me, i know you deserve
+someone who listens to you, cares about you ,you deserve better aanya and im
+not saying this in a breakup way , i am saying in this in a way that involves me
+changing my ways and being present in the moment, i could give all the excuses i
+can but it wont help i know, but please i promise you itll not happen again
+      </p>
+
+      <p>
+        that was wrong aanya, i know and believe me i would do anything to make it right
+and make you trust me again, call it an excuse but its the truth i was so focused
+on performing better that i didnt pay attention to how you were feeling , i pinky
+promise you its never going to happen again, i hate myself for doing that to you
+and i will be better.
+      </p>
+
+  <section class="section">
+
+    <h2 contenteditable="true">one thing i want you to know</h2>
+
+    <p contenteditable="true">
+      i don't expect this letter or this little website to make
+      everything okay. i just wanted to take responsibility and tell you how regretful i am.
+    </p>
+
+    <h2 contenteditable="true">i dont know how youll react to this but i hope you feel heard</h2>
+
+    <p contenteditable="true">
+      im not sending this for you to forgive me or reassure me , there are personal battles which come up when i am truly sad and i get really sad when i hurt you , trust me babie it was not intentional , i would never do that , i dont expect that things will be easier for me , if you need space i will be a little worried and overthink it but ill understand that
+    </p>
+
+    <p contenteditable="true">
+      im sorry i made you feel that your pain didn't matter, it did matter, i should have acted like it
+        please find it in your heart to forgive me.
+    </p>
+
+  </section>
+
+  <div class="footer" contenteditable="true">
+    i love you aanya ,
+    always did
+    always will
+  </div>
+
+  <div class="signoff" contenteditable="true">
+    with a heart full of love ,<br>Shivansh
+  </div>
+
+</main>
+
+</body>
+</html>
