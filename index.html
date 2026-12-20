@@ -105,13 +105,6 @@ hr {
   z-index: 1;
 }
 
-.photo-back img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .photo-main {
   position: absolute;
   width: 70%;
@@ -123,13 +116,6 @@ hr {
   box-shadow: 0 9px 28px #392b2435;
   transform: rotate(-1deg);
   z-index: 2;
-}
-
-.photo-main img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 .photo-front {
@@ -145,6 +131,8 @@ hr {
   z-index: 3;
 }
 
+.photo-back img,
+.photo-main img,
 .photo-front img {
   width: 100%;
   height: 100%;
@@ -200,12 +188,23 @@ hr {
   margin-top: 25px;
 }
 
+.signoff {
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  color: var(--wine);
+  text-align: right;
+  max-width: 620px;
+  margin: 25px auto 0;
+  line-height: 1.5;
+}
+
 .footer {
   text-align: center;
   font-family: 'Caveat', cursive;
   color: var(--muted);
   font-size: 23px;
   margin-top: 55px;
+  line-height: 1.6;
 }
 
 /* PRINT BUTTON */
@@ -248,6 +247,10 @@ hr {
     padding: 45px 7%;
   }
 
+  .page::before {
+    inset: 9px;
+  }
+
   .photo-wrap {
     height: 440px;
     margin: 40px auto 60px;
@@ -259,7 +262,6 @@ hr {
     top: -25px;
     left: -2%;
     transform: rotate(-9deg);
-    z-index: 1;
   }
 
   .photo-main {
@@ -268,7 +270,6 @@ hr {
     top: 65px;
     left: 13%;
     transform: rotate(-1deg);
-    z-index: 2;
   }
 
   .photo-front {
@@ -277,26 +278,33 @@ hr {
     right: -2%;
     bottom: -5px;
     transform: rotate(8deg);
-    z-index: 3;
-  }
-
-  .photo-back img,
-  .photo-main img,
-  .photo-front img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
   }
 
   .section p {
     font-size: 14px;
+  }
+
+  .letter {
+    font-size: 16px;
+  }
+
+  .section h2 {
+    font-size: 24px;
+  }
+
+  .photo-caption {
+    font-size: 18px;
+  }
+
+  .signoff {
+    font-size: 23px;
   }
 }
 
 /* PRINT */
 
 @media print {
+
   @page {
     size: A4;
     margin: 12mm;
@@ -321,10 +329,7 @@ hr {
     position: fixed;
   }
 
-  .photo-wrap {
-    break-inside: avoid;
-  }
-
+  .photo-wrap,
   .section {
     break-inside: avoid;
   }
@@ -334,7 +339,7 @@ hr {
 
 <body>
 
-<!-- PRINT BUTTON ONLY -->
+<!-- PRINT BUTTON -->
 
 <nav class="toolbar">
   <button onclick="window.print()">Print / Save PDF</button>
@@ -361,15 +366,15 @@ hr {
   <div class="photo-wrap">
 
     <div class="photo-back">
-      <img id="backPhoto" src="photos/back.jpg" alt="Back memory">
+      <img id="backPhoto" src="back.jpg" alt="Back memory">
     </div>
 
     <div class="photo-main">
-      <img id="mainPhoto" src="photos/main.jpg" alt="Main memory">
+      <img id="mainPhoto" src="main.jpg" alt="Main memory">
     </div>
 
     <div class="photo-front">
-      <img id="frontPhoto" src="photos/front.jpg" alt="Front memory">
+      <img id="frontPhoto" src="front.jpg" alt="Front memory">
     </div>
 
     <div class="photo-caption" contenteditable="true">
@@ -380,7 +385,7 @@ hr {
 
   <hr>
 
-  <!-- EDITABLE LETTER -->
+  <!-- FIRST LETTER SECTION -->
 
   <section class="section">
 
@@ -390,21 +395,27 @@ hr {
 
       <p>
         i know that i did wrong, and i shouldve paid close attention to you i am sorry for
-being acting like a jackass and making you feel unheard, i am genuinely sorry for
-my actions, please find it in your heart and forgive me, i know you deserve
-someone who listens to you, cares about you ,you deserve better aanya and im
-not saying this in a breakup way , i am saying in this in a way that involves me
-changing my ways and being present in the moment, i could give all the excuses i
-can but it wont help i know, but please i promise you itll not happen again
+        being acting like a jackass and making you feel unheard, i am genuinely sorry for
+        my actions, please find it in your heart and forgive me, i know you deserve
+        someone who listens to you, cares about you ,you deserve better aanya and im
+        not saying this in a breakup way , i am saying in this in a way that involves me
+        changing my ways and being present in the moment, i could give all the excuses i
+        can but it wont help i know, but please i promise you itll not happen again
       </p>
 
       <p>
         that was wrong aanya, i know and believe me i would do anything to make it right
-and make you trust me again, call it an excuse but its the truth i was so focused
-on performing better that i didnt pay attention to how you were feeling , i pinky
-promise you its never going to happen again, i hate myself for doing that to you
-and i will be better.
+        and make you trust me again, call it an excuse but its the truth i was so focused
+        on performing better that i didnt pay attention to how you were feeling , i pinky
+        promise you its never going to happen again, i hate myself for doing that to you
+        and i will be better.
       </p>
+
+    </div>
+
+  </section>
+
+  <!-- SECOND SECTION -->
 
   <section class="section">
 
@@ -423,19 +434,22 @@ and i will be better.
 
     <p contenteditable="true">
       im sorry i made you feel that your pain didn't matter, it did matter, i should have acted like it
-        please find it in your heart to forgive me.
+      please find it in your heart to forgive me.
     </p>
 
   </section>
 
+  <!-- ENDING -->
+
   <div class="footer" contenteditable="true">
-    i love you aanya ,
-    always did
+    i love you aanya ,<br>
+    always did<br>
     always will
   </div>
 
   <div class="signoff" contenteditable="true">
-    with a heart full of love ,<br>Shivansh
+    with a heart full of love ,<br>
+    Shivansh
   </div>
 
 </main>
